@@ -1,0 +1,14 @@
+{% extends "blog/base.html" %}
+{% block content %}
+<h1>Maker Blog</h1>
+{% for post in posts %}
+<div class="card">
+  <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+  <span class="muted">{{ post.created|date:"j M Y" }} · {{ post.comments.count }} comment{{ post.comments.count|pluralize }}</span>
+</div>
+{% empty %}
+<p>No posts yet.</p>
+{% endfor %}
+<p class="muted">Try the <a href="{% url 'admin:index' %}">admin</a>.
+  Demo login: <code>{{ user_name }}</code> / <code>{{ password }}</code></p>
+{% endblock %}
